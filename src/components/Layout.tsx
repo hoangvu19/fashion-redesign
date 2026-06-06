@@ -1,11 +1,11 @@
 import { ReactNode, useEffect, useMemo, useRef, useState } from 'react';
-import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
+import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { Search, ShoppingBag, User, CloudRain, MapPin, Facebook, Instagram, Youtube, ChevronRight, BadgeInfo, ShieldCheck, Truck } from 'lucide-react';
 
 const siteLogoUrl = import.meta.env.VITE_SITE_LOGO_URL || '/logo.png';
 
 type LayoutProps = {
-  children: ReactNode;
+  children?: ReactNode;
 };
 
 export function Layout({ children }: LayoutProps) {
@@ -144,7 +144,7 @@ export function Layout({ children }: LayoutProps) {
       </header>
 
       <main>
-        {children}
+        {children ?? <Outlet />}
 
         <footer className="site-footer content-section">
           <div className="footer-top-grid">

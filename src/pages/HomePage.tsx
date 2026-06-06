@@ -60,7 +60,6 @@ export function HomePage() {
 
       <section className="content-section">
         <SectionHeading
-          eyebrow="## Khám phá theo phong cách"
           title="Khám phá theo phong cách"
           description="Trả lại toàn bộ danh mục để khách vào home là thấy đúng cấu trúc shop như trước."
         />
@@ -83,7 +82,6 @@ export function HomePage() {
 
       <section className="content-section">
         <SectionHeading
-          eyebrow="Sản phẩm nổi bật"
           title="Sản phẩm demo trên trang chủ"
           description="Chỉ hiển thị vài mẫu tiêu biểu để home gọn, nhưng vẫn có đủ cảm giác như một catalog thật."
         />
@@ -107,7 +105,6 @@ export function HomePage() {
       <section className="content-section split-section">
         <div>
           <SectionHeading
-            eyebrow="Cửa hàng gần bạn"
             title="Khối vendor nhìn giống một marketplace thật"
             description="Từ code cũ, mình giữ lại tinh thần shop gần bạn nhưng đổi layout sang dạng gallery."
           />

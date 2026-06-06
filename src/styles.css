@@ -3814,7 +3814,7 @@ main {
 .profile-summary-card {
   padding: 16px 18px;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 310px;
+  grid-template-columns: minmax(0, 1fr) minmax(310px, 1fr);
   gap: 20px;
   align-items: start;
 }
@@ -3931,6 +3931,7 @@ main {
   display: grid;
   gap: 8px;
   align-content: start;
+  min-width: 0;
 }
 
 .summary-stat.accent {
@@ -3946,6 +3947,7 @@ main {
   font-size: 1.35rem;
   font-weight: 800;
   letter-spacing: -0.02em;
+  white-space: nowrap;
 }
 
 .summary-stat-value.highlight {
@@ -4115,6 +4117,7 @@ main {
 .order-price {
   font-weight: 800;
   color: #f97316;
+  white-space: nowrap;
 }
 
 .profile-two-column {
@@ -4221,6 +4224,7 @@ main {
   color: #f97316;
   font-weight: 700;
   font-size: 0.86rem;
+  white-space: nowrap;
 }
 
 .cart-button {
@@ -4369,6 +4373,7 @@ main {
 .history-order-price {
   color: #f97316;
   font-weight: 800;
+  white-space: nowrap;
 }
 
 .benefit-chip {
@@ -5653,6 +5658,7 @@ body {
   font-weight: 800;
   letter-spacing: -0.04em;
   color: #111827;
+  white-space: nowrap;
 }
 
 .marketing-stat-label {

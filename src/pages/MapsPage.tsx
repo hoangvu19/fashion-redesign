@@ -2,6 +2,12 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { importLibrary, setOptions } from '@googlemaps/js-api-loader';
 import { Clock3, LocateFixed, MapPin, Package, Route, Search, Satellite, Store, Truck, RotateCcw } from 'lucide-react';
 
+declare global {
+  interface Window {
+    google: any;
+  }
+}
+
 type VendorSpot = { name: string; lat: number; lng: number; city: string };
 type MapPoint = { lat: number; lng: number };
 type Suggestion = { place_id: string; description: string };
