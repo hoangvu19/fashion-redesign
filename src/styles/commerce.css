@@ -1,0 +1,76 @@
+.commerce-page {
+  display: grid;
+  gap: 24px;
+}
+
+.offer-card,
+.order-card,
+.checkout-card,
+.vendor-summary-card {
+  display: grid;
+  gap: 16px;
+  padding: 24px;
+  border-radius: 28px;
+  background: var(--surface-bg);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+.offer-card h3,
+.order-card h3,
+.vendor-summary-card h3 {
+  margin: 0;
+}
+
+.offer-items {
+  display: grid;
+  gap: 14px;
+}
+
+.offer-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  justify-content: space-between;
+  padding: 18px;
+  border-radius: 20px;
+  background: #fff;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+.checkout-card .summary-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.checkout-card .summary-row strong {
+  color: #111827;
+}
+
+.commerce-promo-banner {
+  display: grid;
+  gap: 16px;
+  padding: 26px;
+  border-radius: 28px;
+  background: linear-gradient(135deg, #ffedd5, #fff7ed);
+  border: 1px solid rgba(249, 115, 22, 0.2);
+}
+
+.commerce-promo-banner h2,
+.commerce-promo-banner p {
+  margin: 0;
+}
+
+.order-status {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.order-status-pill {
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: rgba(59, 130, 246, 0.1);
+  color: #1d4ed8;
+  font-weight: 700;
+}

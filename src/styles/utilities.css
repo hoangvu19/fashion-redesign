@@ -1,0 +1,120 @@
+.surface-card,
+.card-surface {
+  background: var(--surface-bg);
+  border: var(--surface-border);
+  border-radius: var(--surface-radius);
+  box-shadow: var(--surface-shadow);
+}
+
+.btn,
+.primary-button,
+.secondary-button,
+.option-chip,
+.filter-pill,
+.mini-link,
+.link-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 18px;
+  border-radius: var(--btn-radius);
+  border: 1px solid transparent;
+  transition: transform var(--btn-transition), background var(--btn-transition), box-shadow var(--btn-transition), border-color var(--btn-transition);
+}
+
+.btn-primary,
+.primary-button {
+  background: linear-gradient(135deg, #111827, #b45309);
+  color: #fff;
+  box-shadow: 0 18px 32px rgba(180, 83, 9, 0.22);
+}
+
+.secondary-button,
+.option-chip,
+.filter-pill,
+.mini-link,
+.link-button,
+.text-link {
+  background: rgba(255, 255, 255, 0.92);
+  border-color: rgba(15, 23, 42, 0.09);
+  color: #102033;
+}
+
+.primary-button:hover,
+.secondary-button:hover,
+.option-chip:hover,
+.filter-pill:hover,
+.btn:hover,
+.mini-link:hover,
+.link-button:hover,
+.text-link:hover {
+  transform: translateY(-1px);
+}
+
+.text-muted,
+.hero-copy p,
+.section-heading p,
+.product-description,
+.detail-description,
+.profile-subline,
+.auth-card p,
+.cart-list p,
+.vendor-card p,
+.support-card p {
+  color: var(--text-muted);
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #c2410c;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.pill,
+.option-chip,
+.product-badge,
+.weather-tag,
+.filter-pill,
+.status-pill,
+.default-pill,
+.benefit-chip,
+.partner-chip,
+.commerce-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: rgba(249, 115, 22, 0.1);
+  color: #c2410c;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.full-width {
+  width: 100%;
+}
+
+.card-panel {
+  display: grid;
+  gap: 16px;
+  padding: 24px;
+  background: var(--surface-bg);
+  border: var(--surface-border);
+  border-radius: var(--surface-radius);
+  box-shadow: var(--surface-shadow);
+}
+
+button:disabled,
+button[disabled] {
+  opacity: 0.6;
+  cursor: not-allowed;
+}

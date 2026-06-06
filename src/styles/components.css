@@ -1,0 +1,92 @@
+.hero-copy,
+.card-headline,
+.section-title,
+.feature-heading,
+.small-caption,
+.inline-label {
+  margin: 0;
+}
+
+.inline-label {
+  color: #64748b;
+  font-size: 0.88rem;
+}
+
+.input-group {
+  display: grid;
+  gap: 10px;
+}
+
+.input-group label {
+  color: #475569;
+  font-weight: 700;
+}
+
+.input-group input,
+.input-group textarea,
+.input-group select {
+  width: 100%;
+  min-height: 50px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  background: #fff;
+  color: #0f172a;
+}
+
+.input-group textarea {
+  min-height: 140px;
+  resize: vertical;
+}
+
+.divider {
+  height: 1px;
+  width: 100%;
+  background: rgba(15, 23, 42, 0.08);
+  margin: 0;
+}
+
+.badge,
+.status-pill,
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  background: rgba(255, 255, 255, 0.92);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.list-inline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.list-inline li {
+  list-style: none;
+}
+
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.alert {
+  padding: 16px 18px;
+  border-radius: 22px;
+  border: 1px solid rgba(248, 113, 113, 0.18);
+  background: #fff1f2;
+  color: #b91c1c;
+}

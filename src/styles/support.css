@@ -1,0 +1,82 @@
+.support-page {
+  display: grid;
+  gap: 24px;
+}
+
+.support-panel {
+  display: grid;
+  gap: 20px;
+}
+
+.support-hero {
+  display: grid;
+  gap: 16px;
+  padding: 28px;
+  border-radius: 28px;
+  background: linear-gradient(180deg, #fffbf3 0%, #fff8ef 100%);
+  border: 1px solid rgba(249, 115, 22, 0.14);
+}
+
+.support-hero h1 {
+  margin: 0;
+}
+
+.support-grid {
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+
+.support-card {
+  display: grid;
+  gap: 14px;
+  padding: 24px;
+  border-radius: 24px;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+.support-card h3 {
+  margin: 0;
+}
+
+.support-card p {
+  margin: 0;
+  color: #475569;
+}
+
+.support-topic-list {
+  display: grid;
+  gap: 12px;
+}
+
+.support-topic-item {
+  padding: 16px;
+  border-radius: 20px;
+  background: #fff;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+.support-topic-item:hover {
+  border-color: #fb923c;
+}
+
+.support-contact {
+  display: grid;
+  gap: 12px;
+}
+
+.support-contact-item {
+  display: grid;
+  gap: 8px;
+  padding: 18px;
+  border-radius: 24px;
+  background: #fff;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+.support-contact-item strong {
+  display: block;
+}
+
+.support-drivers {
+  display: grid;
+  gap: 12px;
+}

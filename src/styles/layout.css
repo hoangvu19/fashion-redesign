@@ -1,0 +1,86 @@
+main {
+  padding-top: 112px;
+}
+
+.page-stack {
+  display: grid;
+  gap: 24px;
+}
+
+.page {
+  width: min(100% - 48px, 1540px);
+  margin: 0 auto;
+  display: grid;
+  gap: 24px;
+}
+
+.content-section {
+  display: grid;
+  gap: 24px;
+  padding: 24px;
+  background: var(--surface-bg);
+  border: var(--surface-border);
+  border-radius: var(--surface-radius);
+  box-shadow: var(--surface-soft-shadow);
+}
+
+.info-band {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  width: min(1540px, calc(100% - 64px));
+  margin: 0 auto;
+}
+
+.info-band > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 72px;
+  padding: 18px 20px;
+  border-radius: 22px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.95), rgba(250, 247, 241, 0.92));
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.05);
+}
+
+.category-grid,
+.product-grid,
+.vendor-grid,
+.profile-shell,
+.profile-two-column,
+.recruitment-grid,
+.benefit-grid,
+.footer-top-grid,
+.support-visual-grid,
+.forecast-grid,
+.marketing-gallery,
+.order-tabs {
+  display: grid;
+  gap: 16px;
+}
+
+.split-section {
+  grid-template-columns: minmax(0, 1fr) minmax(320px, 0.9fr);
+  gap: 18px;
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+  align-items: flex-end;
+  margin-bottom: 4px;
+}
+
+.section-heading h2 {
+  margin: 0;
+  font-size: clamp(1.8rem, 2.5vw, 2.6rem);
+  line-height: 1.05;
+}
+
+.category-footer-cta {
+  display: flex;
+  justify-content: center;
+  margin-top: 18px;
+}
