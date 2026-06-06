@@ -1,0 +1,129 @@
+.site-footer {
+  margin-top: 40px;
+  padding: 40px 0 28px;
+  background: rgba(255, 255, 255, 0.95);
+  border-top: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+.footer-top-grid {
+  display: grid;
+  grid-template-columns: minmax(260px, 1.2fr) repeat(3, minmax(160px, 0.8fr));
+  gap: 24px;
+  align-items: start;
+  max-width: 1540px;
+  margin: 0 auto;
+}
+
+.footer-brand-panel,
+.footer-links-group,
+.footer-newsletter {
+  display: grid;
+  gap: 14px;
+}
+
+.footer-brand-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.footer-brand-mark {
+  width: 42px;
+  height: 42px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #111827, #b45309);
+  display: grid;
+  place-items: center;
+  color: #fff;
+}
+
+.footer-brand-panel p,
+.footer-newsletter p {
+  margin: 0;
+  color: #475569;
+  line-height: 1.6;
+}
+
+.footer-socials {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.footer-socials a {
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  background: #fff;
+  color: #334155;
+}
+
+.footer-links-group h3,
+.footer-newsletter h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.footer-link-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.footer-link-list a {
+  color: #475569;
+}
+
+.footer-link-list a:hover {
+  color: #111827;
+}
+
+.newsletter-form {
+  display: grid;
+  gap: 12px;
+}
+
+.newsletter-form input {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 16px;
+  border-radius: 14px;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  background: #fff;
+}
+
+.newsletter-form button {
+  width: 100%;
+  min-height: 48px;
+  border-radius: 14px;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  background: #fff;
+}
+
+.payment-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  color: #64748b;
+}
+
+.footer-bottom-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  max-width: 1540px;
+  margin: 24px auto 0;
+  color: #64748b;
+  font-size: 0.92rem;
+}
+
+.footer-contact-inline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
