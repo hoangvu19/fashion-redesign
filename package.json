@@ -1,0 +1,60 @@
+{
+  "name": "zanyshop-backend",
+  "version": "1.0.0",
+  "description": "ZanyShop modular monolith backend using Node.js, Express and SQL Server",
+  "main": "src/main/server.js",
+  "scripts": {
+    "dev": "nodemon src/main/server.js",
+    "dev:worker": "nodemon src/main/worker.js",
+    "dev:scheduler": "nodemon src/main/scheduler.js",
+    "start": "node src/main/server.js",
+    "worker": "node src/main/worker.js",
+    "scheduler": "node src/main/scheduler.js",
+    "test": "jest --runInBand",
+    "test:watch": "jest --watch",
+    "test:coverage": "jest --coverage --runInBand",
+    "lint": "eslint src tests",
+    "lint:fix": "eslint src tests --fix",
+    "format": "prettier --write src/**/*.js tests/**/*.js",
+    "format:check": "prettier --check src/**/*.js tests/**/*.js",
+    "backup": "powershell -ExecutionPolicy Bypass -File scripts/backup/backupDatabase.ps1",
+    "restore": "powershell -ExecutionPolicy Bypass -File scripts/restore/restoreDatabase.ps1",
+    "prepare": "husky"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "awilix": "^13.0.5",
+    "bcrypt": "^6.0.0",
+    "compression": "^1.8.1",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.6",
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "express-rate-limit": "^8.6.0",
+    "helmet": "^8.3.0",
+    "jsonwebtoken": "^9.0.3",
+    "morgan": "^1.11.0",
+    "mssql": "^12.7.0",
+    "multer": "^2.2.0",
+    "node-cron": "^4.6.0",
+    "redis": "^6.1.0",
+    "uuid": "^14.0.1",
+    "winston": "^3.19.0",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "eslint": "^10.7.0",
+    "globals": "^17.7.0",
+    "husky": "^9.1.7",
+    "jest": "^30.4.2",
+    "lint-staged": "^16.4.0",
+    "nodemon": "^3.1.14",
+    "prettier": "^3.9.5",
+    "supertest": "^7.2.2"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

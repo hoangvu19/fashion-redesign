@@ -1,0 +1,28 @@
+﻿{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "checkJs": false,
+    "allowJs": true,
+    "resolveJsonModule": true,
+    "paths": {
+      "@main/*": ["./src/main/*"],
+      "@bootstrap/*": ["./src/bootstrap/*"],
+      "@config/*": ["./src/config/*"],
+      "@modules/*": ["./src/modules/*"],
+      "@shared/*": ["./src/shared/*"],
+      "@contracts/*": ["./src/contracts/*"]
+    }
+  },
+  "include": [
+    "src/**/*.js",
+    "tests/**/*.js"
+  ],
+  "exclude": [
+    "node_modules",
+    "coverage",
+    "storage",
+    "database/backups"
+  ]
+}
