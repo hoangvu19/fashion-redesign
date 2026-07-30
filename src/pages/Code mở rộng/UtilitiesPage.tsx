@@ -1,11 +1,10 @@
-import { Bell, CalendarDays, ChevronRight, Heart, Home, MapPin, Route, ShieldCheck, Smartphone, Star, ThermometerSun } from 'lucide-react';
+import { Bell, CalendarDays, ChevronRight, Heart, Home, Route, ShieldCheck, Smartphone, Star, ThermometerSun } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useNavigate } from 'react-router-dom';
 
 const utilities = [
   { title: 'Theo dõi đơn', desc: 'Xem trạng thái đơn và dòng thời gian giao hàng', icon: Route, href: '/profile' },
   { title: 'Thông báo', desc: 'Quản lý thông báo ưu đãi và cập nhật đơn', icon: Bell, href: '/notifications' },
-  { title: 'Bản đồ shop', desc: 'Tìm cửa hàng gần nhất với Google Maps', icon: MapPin, href: '/maps' },
   { title: 'Thời tiết', desc: 'Xem gợi ý mặc đồ theo thời tiết', icon: ThermometerSun, href: '/weather' },
   { title: 'Bảo mật tài khoản', desc: 'Đổi mật khẩu và cập nhật thông tin cá nhân', icon: ShieldCheck, href: '/profile' },
   { title: 'Lịch hẹn mua sắm', desc: 'Gợi ý khung giờ deal và khuyến mãi', icon: CalendarDays, href: '/profile' },
@@ -20,7 +19,7 @@ export function UtilitiesPage() {
         <div>
           <span className="pill"><Smartphone size={14} /> Tiện ích tài khoản</span>
           <h2>Trung tâm tiện ích</h2>
-          <p>Tập hợp các tiện ích thường dùng: theo dõi đơn, bản đồ shop, thông báo, thời tiết và bảo mật.</p>
+          <p>Tập hợp các tiện ích thường dùng: theo dõi đơn, thông báo, thời tiết và bảo mật.</p>
         </div>
         <button className="primary-button" onClick={() => navigate('/profile')}>Quay lại profile</button>
       </div>
@@ -58,7 +57,6 @@ export function UtilitiesPage() {
         <div className="benefit-grid">
           <div className="benefit-item"><Bell size={16} /> Thông báo ưu đãi realtime</div>
           <div className="benefit-item"><Route size={16} /> Theo dõi đơn theo từng bước</div>
-          <div className="benefit-item"><MapPin size={16} /> Gợi ý shop gần nhất</div>
         </div>
       </div>
     </section>

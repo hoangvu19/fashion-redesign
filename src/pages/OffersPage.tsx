@@ -1,63 +1,75 @@
-import { ChevronRight, Percent, Sparkles, Ticket, Truck, Home, Heart } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import { Percent, Ticket } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
+import { getVouchers, type Voucher } from '../lib/voucherApi';
 
-const offers = [
-  { title: 'WELCOME10', desc: 'Giảm 10% cho đơn đầu tiên', tag: 'Mới' },
-  { title: 'FREESHIP499', desc: 'Miễn phí vận chuyển đơn từ 499k', tag: 'Hot' },
-  { title: 'WEEKEND', desc: 'Ưu đãi riêng cuối tuần cho thành viên', tag: 'VIP' },
-];
+function describeVoucher(voucher: Voucher) {
+  if (voucher.discountType.toUpperCase() === 'PERCENT') {
+    return `Giảm ${voucher.discountValue}%${
+      voucher.maxDiscountAmount
+        ? `, tối đa ${voucher.maxDiscountAmount.toLocaleString('vi-VN')}đ`
+        : ''
+    }`;
+  }
+  return `Giảm ${voucher.discountValue.toLocaleString('vi-VN')}đ`;
+}
 
 export function OffersPage() {
   const navigate = useNavigate();
+  const [items, setItems] = useState<Voucher[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    let active = true;
+    getVouchers()
+      .then((data) => { if (active) setItems(data); })
+      .catch((caught) => {
+        if (active) setError(caught instanceof Error ? caught.message : 'Không thể tải voucher.');
+      })
+      .finally(() => { if (active) setLoading(false); });
+    return () => { active = false; };
+  }, []);
 
   return (
     <section className="page content-section commerce-page">
       <div className="commerce-hero compact-hero">
         <div>
           <span className="pill"><Percent size={14} /> Ưu đãi & voucher</span>
-          <h2>Trung tâm ưu đãi</h2>
-          <p>Voucher, freeship, khuyến mãi và deal riêng được gom thành một nơi rõ ràng, dễ dùng.</p>
+          <h2>Voucher của tôi</h2>
+          <p>Chỉ hiển thị voucher đã được cấp, còn hạn và chưa sử dụng.</p>
         </div>
-        <button className="primary-button" onClick={() => navigate('/profile')}>Quay lại profile</button>
+        <button className="primary-button" onClick={() => navigate('/profile')}>
+          Quay lại profile
+        </button>
       </div>
 
-      <div className="page-nav-row">
-        <Link to="/profile" className="page-nav-chip"><Home size={14} /> Hồ sơ</Link>
-        <Link to="/utilities" className="page-nav-chip"><ChevronRight size={14} /> Tiện ích</Link>
-        <Link to="/favorites" className="page-nav-chip"><Heart size={14} /> Yêu thích</Link>
-      </div>
-
-      <div className="commerce-card-grid">
-        {offers.map((offer) => (
-          <article key={offer.title} className="commerce-card accent-orange">
-            <div className="commerce-card-icon"><Ticket size={18} /></div>
-            <div>
-              <div className="commerce-card-head">
-                <strong>{offer.title}</strong>
-                <span className="commerce-tag">{offer.tag}</span>
+      {loading ? (
+        <div className="empty-state">Đang tải voucher...</div>
+      ) : error ? (
+        <div className="empty-state">{error}</div>
+      ) : items.length === 0 ? (
+        <div className="empty-state">Bạn không có voucher khả dụng.</div>
+      ) : (
+        <div className="commerce-card-grid">
+          {items.map((voucher) => (
+            <article key={voucher.id} className="commerce-card accent-orange">
+              <div className="commerce-card-icon"><Ticket size={18} /></div>
+              <div>
+                <div className="commerce-card-head">
+                  <strong>{voucher.code}</strong>
+                </div>
+                <h3>{voucher.title}</h3>
+                <p>{describeVoucher(voucher)}</p>
+                {voucher.minOrderValue ? (
+                  <p>Đơn tối thiểu {voucher.minOrderValue.toLocaleString('vi-VN')}đ</p>
+                ) : null}
+                <p>Hết hạn: {new Date(voucher.expiredAt).toLocaleString('vi-VN')}</p>
               </div>
-              <p>{offer.desc}</p>
-            </div>
-            <button className="mini-link">Lưu voucher <ChevronRight size={14} /></button>
-          </article>
-        ))}
-      </div>
-
-      <div className="commerce-panel">
-        <div className="section-head compact">
-          <div>
-            <p className="eyebrow">Gợi ý nổi bật</p>
-            <h3>Ưu đãi thường thấy</h3>
-          </div>
-          <Sparkles size={18} />
+            </article>
+          ))}
         </div>
-        <div className="benefit-grid">
-          <div className="benefit-item"><Truck size={16} /> Freeship 499k</div>
-          <div className="benefit-item"><Percent size={16} /> Voucher combo</div>
-          <div className="benefit-item"><Sparkles size={16} /> Deal thành viên</div>
-        </div>
-      </div>
+      )}
     </section>
   );
 }

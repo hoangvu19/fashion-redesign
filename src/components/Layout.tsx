@@ -1,6 +1,7 @@
 import { ReactNode, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
-import { Search, ShoppingBag, User, CloudRain, MapPin, Facebook, Instagram, Youtube, ChevronRight, BadgeInfo, ShieldCheck, Truck } from 'lucide-react';
+import { Search, ShoppingBag, User, CloudRain, Facebook, Instagram, Youtube, ChevronRight, BadgeInfo, ShieldCheck, Truck } from 'lucide-react';
+import { useAuth } from '../contexts/AuthContext';
 
 const siteLogoUrl = import.meta.env.VITE_SITE_LOGO_URL || '/logo.png';
 
@@ -11,6 +12,12 @@ type LayoutProps = {
 export function Layout({ children }: LayoutProps) {
   const navigate = useNavigate();
   const location = useLocation();
+
+  const {
+    user,
+    isAuthenticated,
+    signOut
+  } = useAuth();
 
   const [menuOpen, setMenuOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement | null>(null);
@@ -48,11 +55,9 @@ export function Layout({ children }: LayoutProps) {
   }, []);
 
   function handleLogout() {
-    try {
-      localStorage.removeItem('authToken');
-    } finally {
-      navigate('/login');
-    }
+    signOut();
+    setMenuOpen(false);
+    navigate('/login');
   }
 
   return (
@@ -93,24 +98,44 @@ export function Layout({ children }: LayoutProps) {
               {menuOpen && (
                 <div className="mega-menu" role="menu">
                   <div className="mega-menu-section">
-                    <NavLink to="/profile" onClick={() => setMenuOpen(false)} role="menuitem">
-                      <User size={16} />
-                      <span>Hồ sơ</span>
-                    </NavLink>
+                    {isAuthenticated ? (
+                      <NavLink
+                        to="/profile"
+                        onClick={() => setMenuOpen(false)}
+                        role="menuitem"
+                      >
+                        <User size={16} />
+                        <span>{user?.fullName || 'Hồ sơ'}</span>
+                      </NavLink>
+                    ) : (
+                      <NavLink
+                        to="/login"
+                        onClick={() => setMenuOpen(false)}
+                        role="menuitem"
+                      >
+                        <User size={16} />
+                        <span>Đăng nhập</span>
+                      </NavLink>
+                    )}
+
                     <NavLink to="/weather" onClick={() => setMenuOpen(false)} role="menuitem">
                       <CloudRain size={16} />
                       <span>Thời tiết</span>
                     </NavLink>
-                    <NavLink to="/maps" onClick={() => setMenuOpen(false)} role="menuitem">
-                      <MapPin size={16} />
-                      <span>Bản đồ</span>
-                    </NavLink>
+
                   </div>
-                  <div className="mega-menu-section">
-                    <button className="mega-menu-logout" onClick={() => { setMenuOpen(false); handleLogout(); }} role="menuitem">
-                      Đăng xuất
-                    </button>
-                  </div>
+
+                  {isAuthenticated && (
+                    <div className="mega-menu-section">
+                      <button
+                        className="mega-menu-logout"
+                        onClick={handleLogout}
+                        role="menuitem"
+                      >
+                        Đăng xuất
+                      </button>
+                    </div>
+                  )}
                 </div>
               )}
             </div>
