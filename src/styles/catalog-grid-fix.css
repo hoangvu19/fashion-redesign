@@ -1,0 +1,317 @@
+/*
+ * CATALOG RESPONSIVE PRODUCT GRID
+ *
+ * Desktop lớn: 5 sản phẩm
+ * Laptop: 4 sản phẩm
+ * Tablet: 3 hoặc 2 sản phẩm
+ * Mobile: 1 sản phẩm
+ */
+
+/* ============================================================
+   DESKTOP: 5 SẢN PHẨM MỖI HÀNG
+   ============================================================ */
+
+.page-stack.catalog-page
+.catalog-product-grid {
+  display: grid !important;
+
+  grid-template-columns:
+    repeat(
+      5,
+      minmax(0, 1fr)
+    ) !important;
+
+  gap: 18px !important;
+
+  width: 100% !important;
+  max-width: none !important;
+
+  align-items: stretch !important;
+  justify-content: stretch !important;
+}
+
+/*
+ * Card luôn chiếm đúng một cột.
+ * Không cho CSS cũ giới hạn 300px hoặc tự kéo giãn.
+ */
+.page-stack.catalog-page
+.catalog-product-grid
+> .product-card {
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0 !important;
+
+  margin: 0 !important;
+  justify-self: stretch !important;
+
+  overflow: hidden;
+}
+
+/* ============================================================
+   KÍCH THƯỚC ẢNH SẢN PHẨM
+   ============================================================ */
+
+.page-stack.catalog-page
+.catalog-product-grid
+.product-image-wrap {
+  position: relative !important;
+
+  width: 100% !important;
+  height: clamp(
+    280px,
+    20vw,
+    340px
+  ) !important;
+
+  min-height: 0 !important;
+  max-height: 340px !important;
+
+  aspect-ratio: auto !important;
+  overflow: hidden !important;
+}
+
+.page-stack.catalog-page
+.catalog-product-grid
+.product-image {
+  display: block !important;
+
+  width: 100% !important;
+  height: 100% !important;
+
+  max-width: 100% !important;
+  max-height: 100% !important;
+
+  object-fit: cover !important;
+  object-position: center !important;
+}
+
+/* ============================================================
+   THU GỌN NỘI DUNG CARD
+   ============================================================ */
+
+.page-stack.catalog-page
+.catalog-product-grid
+.product-body {
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0 !important;
+  padding: 14px 16px 16px !important;
+}
+
+.page-stack.catalog-page
+.catalog-product-grid
+.product-category {
+  margin-bottom: 6px !important;
+
+  font-size: 12px !important;
+  line-height: 1.4 !important;
+}
+
+.page-stack.catalog-page
+.catalog-product-grid
+.product-body h3 {
+  display: -webkit-box;
+
+  min-height: 44px;
+  margin: 0 0 8px !important;
+
+  overflow: hidden;
+
+  font-size: 17px !important;
+  line-height: 1.3 !important;
+
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.page-stack.catalog-page
+.catalog-product-grid
+.product-description {
+  display: -webkit-box;
+
+  min-height: 40px;
+  margin: 0 0 12px !important;
+
+  overflow: hidden;
+
+  font-size: 13px !important;
+  line-height: 1.5 !important;
+
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.page-stack.catalog-page
+.catalog-product-grid
+.product-meta {
+  gap: 8px !important;
+  margin-bottom: 10px !important;
+
+  font-size: 12px !important;
+}
+
+.page-stack.catalog-page
+.catalog-product-grid
+.product-pricing {
+  margin-bottom: 12px !important;
+}
+
+.page-stack.catalog-page
+.catalog-product-grid
+.product-pricing strong {
+  font-size: 18px !important;
+}
+
+.page-stack.catalog-page
+.catalog-product-grid
+.product-pricing span {
+  font-size: 13px !important;
+}
+
+.page-stack.catalog-page
+.catalog-product-grid
+.primary-button {
+  width: 100%;
+  min-height: 40px;
+
+  margin-top: auto;
+  padding: 10px 12px !important;
+
+  font-size: 13px !important;
+}
+
+/* Badge nhỏ hơn để phù hợp card 5 cột */
+
+.page-stack.catalog-page
+.catalog-product-grid
+.product-badge {
+  padding: 7px 10px !important;
+  font-size: 12px !important;
+}
+
+.page-stack.catalog-page
+.catalog-product-grid
+.icon-button {
+  width: 40px !important;
+  height: 40px !important;
+}
+
+/* ============================================================
+   LAPTOP NHỎ: 4 SẢN PHẨM
+   ============================================================ */
+
+@media (
+  min-width: 1024px
+) and (
+  max-width: 1279px
+) {
+  .page-stack.catalog-page
+  .catalog-product-grid {
+    grid-template-columns:
+      repeat(
+        4,
+        minmax(0, 1fr)
+      ) !important;
+
+    gap: 16px !important;
+  }
+
+  .page-stack.catalog-page
+  .catalog-product-grid
+  .product-image-wrap {
+    height: 330px !important;
+    max-height: 330px !important;
+  }
+}
+
+/* ============================================================
+   TABLET: 3 SẢN PHẨM
+   ============================================================ */
+
+@media (
+  min-width: 768px
+) and (
+  max-width: 1023px
+) {
+  .page-stack.catalog-page
+  .catalog-product-grid {
+    grid-template-columns:
+      repeat(
+        3,
+        minmax(0, 1fr)
+      ) !important;
+
+    gap: 16px !important;
+  }
+
+  .page-stack.catalog-page
+  .catalog-product-grid
+  .product-image-wrap {
+    height: 320px !important;
+    max-height: 320px !important;
+  }
+}
+
+/* ============================================================
+   MOBILE LỚN: 2 SẢN PHẨM
+   ============================================================ */
+
+@media (
+  min-width: 520px
+) and (
+  max-width: 767px
+) {
+  .page-stack.catalog-page
+  .catalog-product-grid {
+    grid-template-columns:
+      repeat(
+        2,
+        minmax(0, 1fr)
+      ) !important;
+
+    gap: 14px !important;
+  }
+
+  .page-stack.catalog-page
+  .catalog-product-grid
+  .product-image-wrap {
+    height: 300px !important;
+    max-height: 300px !important;
+  }
+}
+
+/* ============================================================
+   MOBILE NHỎ: 1 SẢN PHẨM
+   ============================================================ */
+
+@media (
+  max-width: 519px
+) {
+  .page-stack.catalog-page
+  .catalog-product-grid {
+    grid-template-columns:
+      minmax(
+        0,
+        1fr
+      ) !important;
+
+    gap: 16px !important;
+  }
+
+  .page-stack.catalog-page
+  .catalog-product-grid
+  > .product-card {
+    width: 100% !important;
+    max-width: none !important;
+  }
+
+  .page-stack.catalog-page
+  .catalog-product-grid
+  .product-image-wrap {
+    height: auto !important;
+    max-height: none !important;
+
+    aspect-ratio: 4 / 5 !important;
+  }
+}

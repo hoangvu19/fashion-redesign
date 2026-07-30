@@ -1,19 +1,17 @@
 import { Link } from 'react-router-dom';
-import { Heart, Sparkles, Star } from 'lucide-react';
+import { Heart, Star } from 'lucide-react';
 import { useFavorites } from '../contexts/FavoritesContext';
 import { useToast } from '../contexts/ToastContext';
-import { products } from '../data/catalog';
 import { SectionHeading } from '../components/SectionHeading';
 
-function formatPrice(value: number) {
-  return new Intl.NumberFormat('vi-VN').format(value);
-}
-
 export function FavoritesPage() {
-  const { favorites, removeFavorite } = useFavorites();
+  const {
+    favoriteProducts,
+    removeFavorite,
+    loading,
+    error
+  } = useFavorites();
   const { showToast } = useToast();
-
-  const favProducts = products.filter((p) => favorites.includes(p.id));
 
   return (
     <div className="page-stack">
@@ -21,64 +19,51 @@ export function FavoritesPage() {
         <SectionHeading
           eyebrow="Yêu thích"
           title="Sản phẩm yêu thích"
-          description="Danh sách này dùng chung layout với catalog để không bị che bởi header và giữ nhịp khoảng trống ổn định."
+          description="Danh sách được đồng bộ với tài khoản của bạn."
         />
 
-        {favProducts.length === 0 ? (
+        {loading ? (
+          <div className="empty-state">Đang tải danh sách yêu thích...</div>
+        ) : error ? (
+          <div className="empty-state">{error}</div>
+        ) : favoriteProducts.length === 0 ? (
           <div className="empty-state favorites-empty-state">
             <p>Bạn chưa có sản phẩm yêu thích nào.</p>
-            <Link to="/catalog" className="primary-button">
-              Duyệt sản phẩm
-            </Link>
+            <Link to="/catalog" className="primary-button">Duyệt sản phẩm</Link>
           </div>
         ) : (
           <div className="favorites-grid">
-            {favProducts.map((p) => (
-              <article key={p.id} className="favorites-card">
+            {favoriteProducts.map((product) => (
+              <article key={product.id} className="favorites-card">
                 <div className="favorites-card-image-wrap">
-                  <img src={p.image} alt={p.name} className="favorites-card-image" />
-                  <span className="favorites-card-badge">
-                    <Sparkles size={14} />
-                    {p.badge}
-                  </span>
+                  {product.image && (
+                    <img src={product.image} alt={product.name} className="favorites-card-image" />
+                  )}
                 </div>
-
                 <div className="favorites-card-body">
-                  <div className="favorites-card-top">
-                    <p className="product-category">{p.category}</p>
-                    <span className="favorites-card-favorite-indicator">
-                      <Heart size={14} />
-                      Đã lưu
-                    </span>
-                  </div>
-
-                  <h3>{p.name}</h3>
-                  <p className="favorites-card-description">{p.description}</p>
-
+                  <p className="product-category">{product.category}</p>
+                  <h3>{product.name}</h3>
+                  {product.description && <p>{product.description}</p>}
                   <div className="favorites-card-meta">
-                    <span>
-                      <Star size={14} /> {p.rating}
-                    </span>
-                    <span>{p.sold}+ đã bán</span>
+                    {product.rating > 0 && <span><Star size={14} /> {product.rating}</span>}
+                    <span>{product.sold} đã bán</span>
                   </div>
-
                   <div className="favorites-card-footer">
-                    <div className="favorites-card-pricing">
-                      <strong>{formatPrice(p.price)}đ</strong>
-                      <span>{formatPrice(p.originalPrice)}đ</span>
-                    </div>
-
+                    <strong>{product.price.toLocaleString('vi-VN')}đ</strong>
                     <div className="favorites-card-actions">
-                      <Link to={`/product/${p.id}`} className="secondary-button favorites-card-link">
+                      <Link to={`/product/${product.id}`} className="secondary-button">
                         Xem chi tiết
                       </Link>
                       <button
                         type="button"
                         className="favorites-card-remove"
-                        aria-label={`Xoá ${p.name} khỏi yêu thích`}
-                        onClick={() => {
-                          removeFavorite(p.id);
-                          showToast('Đã xoá sản phẩm khỏi Yêu thích');
+                        onClick={async () => {
+                          try {
+                            await removeFavorite(product.id);
+                            showToast('Đã xóa sản phẩm khỏi Yêu thích');
+                          } catch (caught) {
+                            showToast(caught instanceof Error ? caught.message : 'Không thể xóa yêu thích');
+                          }
                         }}
                       >
                         <Heart size={16} />

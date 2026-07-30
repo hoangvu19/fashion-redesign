@@ -27,10 +27,14 @@ export function ProductCard({ product }: Props) {
         <button
           className={["icon-button", isFavorite(product.id) ? 'active' : ''].join(' ')}
           aria-label="Yêu thích"
-          onClick={() => {
+          onClick={async () => {
             const nowFav = !isFavorite(product.id);
-            toggleFavorite(product.id);
-            showToast(nowFav ? 'Đã thêm sản phẩm vào Yêu thích' : 'Đã xoá sản phẩm khỏi Yêu thích');
+            try {
+              await toggleFavorite(product.id);
+              showToast(nowFav ? 'Đã thêm sản phẩm vào Yêu thích' : 'Đã xoá sản phẩm khỏi Yêu thích');
+            } catch (caught) {
+              showToast(caught instanceof Error ? caught.message : 'Không thể cập nhật Yêu thích');
+            }
           }}
         >
           <Heart size={16} />

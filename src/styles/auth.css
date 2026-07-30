@@ -426,3 +426,19 @@
   color: #111827;
   font-weight: 700;
 }
+
+.auth-error {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid rgba(190, 24, 93, 0.35);
+  border-radius: 10px;
+  background: rgba(190, 24, 93, 0.08);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.auth-form input:disabled,
+.auth-form button:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
