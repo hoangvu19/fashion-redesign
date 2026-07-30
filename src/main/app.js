@@ -1,74 +1,194 @@
-﻿const express = require('express');
-const cors = require('cors');
-const helmet = require('helmet');
-const compression = require('compression');
-const cookieParser = require('cookie-parser');
-const morgan = require('morgan');
+﻿const express =
+  require('express');
 
-async function createApplication() {
-  const app = express();
+const cors =
+  require('cors');
 
-  app.disable('x-powered-by');
+const helmet =
+  require('helmet');
 
-  app.use(helmet());
-  app.use(cors());
-  app.use(compression());
-  app.use(cookieParser());
+const compression =
+  require('compression');
+
+const morgan =
+  require('morgan');
+
+const config =
+  require('../config');
+
+const bootstrapApplication =
+  require(
+    '../bootstrap/bootstrapApplication'
+  );
+
+const notFoundMiddleware =
+  require(
+    '../shared/presentation/http/middlewares/notFound.middleware'
+  );
+
+const errorMiddleware =
+  require(
+    '../shared/presentation/http/middlewares/error.middleware'
+  );
+
+function isLocalHost(hostname) {
+  return [
+    'localhost',
+    '127.0.0.1',
+    '::1'
+  ].includes(hostname);
+}
+
+function createCorsOptions() {
+  return {
+    credentials:
+      config.cors.credentials,
+
+    origin(
+      origin,
+      callback
+    ) {
+      if (!origin) {
+        return callback(
+          null,
+          true
+        );
+      }
+
+      if (
+        config.cors.allowedOrigins
+          .includes(origin)
+      ) {
+        return callback(
+          null,
+          true
+        );
+      }
+
+      try {
+        const parsed =
+          new URL(origin);
+
+        const protocol =
+          parsed.protocol
+            .replace(':', '');
+
+        const protocolAllowed =
+          config.cors.allowedProtocols
+            .includes(protocol);
+
+        const hostAllowed =
+          config.cors.allowedHosts
+            .includes(
+              parsed.hostname
+            );
+
+        const localhostAllowed =
+          config.cors
+            .allowAnyLocalhostPort &&
+          isLocalHost(
+            parsed.hostname
+          );
+
+        if (
+          protocolAllowed &&
+          (
+            hostAllowed ||
+            localhostAllowed
+          )
+        ) {
+          return callback(
+            null,
+            true
+          );
+        }
+      }
+      catch (_error) {
+        // Origin không hợp lệ.
+      }
+
+      const error =
+        new Error(
+          `CORS không cho phép origin: ${origin}`
+        );
+
+      error.statusCode =
+        403;
+
+      error.code =
+        'CORS_ORIGIN_NOT_ALLOWED';
+
+      return callback(error);
+    }
+  };
+}
+
+async function createApp() {
+  const app =
+    express();
+
+  app.disable(
+    'x-powered-by'
+  );
+
+  app.use(
+    helmet({
+      crossOriginResourcePolicy:
+        false
+    })
+  );
+
+  app.use(
+    cors(
+      createCorsOptions()
+    )
+  );
+
+  app.use(
+    compression()
+  );
+
+  app.use(
+    morgan(
+      config.app.environment ===
+        'production'
+        ? 'combined'
+        : 'dev'
+    )
+  );
 
   app.use(
     express.json({
-      limit: '1mb'
+      limit:
+        '2mb'
     })
   );
 
   app.use(
     express.urlencoded({
-      extended: true,
-      limit: '1mb'
+      extended:
+        true,
+
+      limit:
+        '2mb'
     })
   );
 
-  if (process.env.NODE_ENV !== 'test') {
-    app.use(morgan('combined'));
-  }
+  await bootstrapApplication(
+    app,
+    config.app
+  );
 
-  app.get('/health', (_request, response) => {
-    response.status(200).json({
-      success: true,
-      service: process.env.APP_NAME || 'ZanyShop',
-      status: 'UP',
-      timestamp: new Date().toISOString()
-    });
-  });
+  app.use(
+    notFoundMiddleware
+  );
 
-  app.use((_request, response) => {
-    response.status(404).json({
-      success: false,
-      error: {
-        code: 'ROUTE_NOT_FOUND',
-        message: 'Không tìm thấy API được yêu cầu.'
-      }
-    });
-  });
-
-  app.use((error, _request, response, _next) => {
-    console.error(error);
-
-    response.status(error.statusCode || 500).json({
-      success: false,
-      error: {
-        code: error.code || 'INTERNAL_SERVER_ERROR',
-        message:
-          process.env.NODE_ENV === 'production'
-            ? 'Đã xảy ra lỗi hệ thống.'
-            : error.message
-      }
-    });
-  });
+  app.use(
+    errorMiddleware
+  );
 
   return app;
 }
 
-module.exports = {
-  createApplication
-};
+module.exports =
+  createApp;

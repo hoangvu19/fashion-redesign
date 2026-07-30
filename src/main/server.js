@@ -1,40 +1,81 @@
-﻿require('dotenv').config();
+﻿const config =
+  require('../config');
 
-const { createApplication } = require('./app');
+const createApp =
+  require('./app');
 
-async function startServer() {
-  try {
-    const app = await createApplication();
+async function start() {
+  const app =
+    await createApp();
 
-    const host = process.env.APP_HOST || '0.0.0.0';
-    const port = Number(process.env.APP_PORT || 5000);
+  const server =
+    app.listen(
+      config.app.port,
+      config.app.host,
+      () => {
+        console.log(
+          `${config.app.name} API running at ` +
+          `http://${config.app.host}:${config.app.port}` +
+          `${config.app.apiPrefix}`
+        );
+      }
+    );
 
-    const server = app.listen(port, host, () => {
-      console.log(
-        `${process.env.APP_NAME || 'ZanyShop'} API đang chạy tại http://${host}:${port}`
-      );
-    });
+  async function shutdown(
+    signal
+  ) {
+    console.log(
+      `Received ${signal}. Shutting down...`
+    );
 
-    const shutdown = async (signal) => {
-      console.log(`Nhận tín hiệu ${signal}. Đang tắt server...`);
+    const container =
+      app.locals.container;
 
-      server.close(() => {
-        console.log('HTTP server đã dừng.');
+    if (
+      container?.has(
+        'sqlConnectionManager'
+      )
+    ) {
+      const connectionManager =
+        container.resolve(
+          'sqlConnectionManager'
+        );
+
+      await connectionManager.close();
+    }
+
+    server.close(
+      () => {
         process.exit(0);
-      });
-
-      setTimeout(() => {
-        console.error('Không thể tắt server an toàn. Buộc dừng.');
-        process.exit(1);
-      }, 10000).unref();
-    };
-
-    process.on('SIGINT', () => shutdown('SIGINT'));
-    process.on('SIGTERM', () => shutdown('SIGTERM'));
-  } catch (error) {
-    console.error('Không thể khởi động server:', error);
-    process.exit(1);
+      }
+    );
   }
+
+  process.on(
+    'SIGINT',
+    () => {
+      shutdown('SIGINT')
+        .catch(console.error);
+    }
+  );
+
+  process.on(
+    'SIGTERM',
+    () => {
+      shutdown('SIGTERM')
+        .catch(console.error);
+    }
+  );
 }
 
-startServer();
+start()
+  .catch(
+    error => {
+      console.error(
+        'Không thể khởi động backend:',
+        error
+      );
+
+      process.exit(1);
+    }
+  );

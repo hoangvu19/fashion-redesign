@@ -1,33 +1,101 @@
-﻿node_modules/
-coverage/
-
+﻿# =========================================================
+# Secrets and environment
+# =========================================================
 .env
 .env.*
 !.env.example
 
-logs/*
-!logs/.gitkeep
+# =========================================================
+# Dependencies
+# =========================================================
+node_modules/
 
+# =========================================================
+# Logs
+# =========================================================
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# =========================================================
+# Runtime
+# =========================================================
+*.pid
+*.pid.lock
+
+# =========================================================
+# Tests and coverage
+# =========================================================
+coverage/
+.nyc_output/
+
+# =========================================================
+# Build output
+# =========================================================
+dist/
+build/
+.tmp/
+temp/
+
+# =========================================================
+# User uploads
+# =========================================================
 storage/uploads/*
-!storage/uploads/.gitkeep
-
 storage/temporary/*
-!storage/temporary/.gitkeep
-
+storage/quarantine/*
 storage/exports/*
+
+!storage/uploads/.gitkeep
+!storage/temporary/.gitkeep
+!storage/quarantine/.gitkeep
 !storage/exports/.gitkeep
 
-storage/quarantine/*
-!storage/quarantine/.gitkeep
-
+# =========================================================
+# Database backups
+# =========================================================
 database/backups/*
 !database/backups/.gitkeep
 
-*.log
 *.bak
-*.tmp
+*.trn
 
-.vscode/
+# =========================================================
+# Keys and certificates
+# =========================================================
+*.pem
+*.key
+*.pfx
+*.p12
+*.crt
+
+# =========================================================
+# IDE
+# =========================================================
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.example.json
+
 .idea/
+
+# =========================================================
+# OS
+# =========================================================
 .DS_Store
 Thumbs.db
+desktop.ini
+
+# =========================================================
+# Local and recovery files
+# =========================================================
+*.local
+config.local.js
+
+*.backup
+*.backup-*
+src-backup-*/
+src-lost-backup*/
+src-empty-*/
+
+recovery-backup-*/
